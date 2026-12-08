@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindNear | Campus Lost & Found</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- LOGIN / REGISTER -->
+<section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <span>FindNear</span>
+        </div>
+
+        <h2 id="authTitle">Welcome Back!</h2>
+        <p>Sign in to your campus account.</p>
+
+        <form id="loginForm">
+            <input id="loginEmail" type="email"
+                placeholder="Email address" required>
+            <input id="loginPassword" type="password"
+                placeholder="Password" required>
+            <button class="primary-btn" type="submit">Login</button>
+            <p>New here? <a href="#" id="showRegister">Create account</a></p>
+        </form>
+
+        <form id="registerForm" hidden>
+            <input id="registerName" type="text"
+                placeholder="Your name" required>
+            <input id="registerEmail" type="email"
+                placeholder="Email address" required>
+            <input id="registerPassword" type="password"
+                placeholder="Password (minimum 8 characters)"
+                minlength="8" required>
+            <button class="primary-btn" type="submit">Register</button>
+            <p>Already registered? <a href="#" id="showLogin">Login</a></p>
+        </form>
+
+        <p id="authMessage"></p>
+    </div>
+</section>
+
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <span>FindNear</span>
+        </div>
+
+        <p class="nav-heading">MENU</p>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-page="dashboard">
+                <span>⌂</span> Dashboard
+            </button>
+            <button class="nav-link" data-page="browse">
+                <span>⌕</span> Browse Items
+            </button>
+            <button class="nav-link" data-page="report">
+                <span>＋</span> Report an Item
+            </button>
+            <button class="nav-link" data-page="matches">
+                <span>◎</span> Possible Matches
+            </button>
+            <button class="nav-link" data-page="activity">
+                <span>▤</span> My Activity
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="campus-card">
+                <span>◉ Campus Network</span>
+                <p>Connected to your campus</p>
+            </div>
+            <div class="profile-mini">
+                <div class="avatar">GK</div>
+                <div>
+                    <strong>Gokul Kumar</strong>
+                    <small>Student Account</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome-label">CAMPUS LOST & FOUND</p>
+                <h2>Welcome back, Gokul!</h2>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="theme-btn" id="themeBtn"
+                    title="Toggle dark mode" aria-label="Toggle dark mode">
+                    🌙
+                </button>
+
+                <button class="notification-btn" id="notificationBtn"
+                    aria-label="Notifications">
+                    ♧ <span class="notification-dot"></span>
+                </button>
+                <button class="theme-btn" id="logoutBtn">Logout</button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+            <div class="hero-section">
+                <div>
+                    <span class="hero-tag">YOUR CAMPUS, CONNECTED</span>
+                    <h1>Lost something?<br>Let's find it together.</h1>
+                    <p>Report lost or found belongings and reconnect
+                       them with their owners.</p>
+                    <button class="primary-btn" data-goto="report">
+                        + Report an Item
+                    </button>
+                </div>
+                <div class="hero-art">⌕</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">▣</span>
+                    <p>Total Reports</p>
+                    <h2 id="totalReports">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⌕</span>
+                    <p>Lost Items</p>
+                    <h2 id="lostCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">✓</span>
+                    <p>Found Items</p>
+                    <h2 id="foundCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">↗</span>
+                    <p>Recovered</p>
+                    <h2 id="recoveredCount">0</h2>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recently Reported</h2>
+                    <p>Latest items reported on your campus</p>
+                </div>
+                <button class="text-btn" data-goto="browse">View all →</button>
+            </div>
+
+            <div class="items-grid" id="recentItems"></div>
+        </section>
+
+        <!-- BROWSE ITEMS -->
+        <section class="page" id="browse">
+            <div class="page-heading">
+                <h1>Browse Items</h1>
+                <p>Explore lost and found reports across your campus.</p>
+            </div>
+
+            <div class="search-panel">
+                <input type="search" id="searchInput"
+                       placeholder="Search item name or description...">
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Books">Books</option>
+                    <option value="Personal">Personal Items</option>
+                    <option value="Others">Others</option>
+                </select>
+                <select id="typeFilter">
+                    <option value="">All Reports</option>
+                    <option value="Lost">Lost</option>
+                    <option value="Found">Found</option>
+                </select>
+            </div>
+
+            <div class="items-grid" id="browseItems"></div>
+        </section>
+
+     <!-- REPORT ITEM -->
+<section class="page" id="report">
+    <div class="page-heading">
+        <h1>Report an Item</h1>
+        <p>Help your campus community reconnect with belongings.</p>
+    </div>
+
+    <form id="reportForm" class="form-card">
+        <div class="form-group">
+            <label>Report Type</label>
+            <div class="type-options">
+                <label class="type-option">
+                    <input type="radio" name="reportType"
+                           value="Lost" checked>
+                    <span>Lost Item</span>
+                </label>
+                <label class="type-option">
+                    <input type="radio" name="reportType"
+                           value="Found">
+                    <span>Found Item</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="itemName">Item Name *</label>
+                <input id="itemName" type="text"
+                       placeholder="e.g. Black Water Bottle" required>
+            </div>
+            <div class="form-group">
+                <label for="itemCategory">Category *</label>
+                <select id="itemCategory" required>
+                    <option value="">Select category</option>
+                    <option>Electronics</option>
+                    <option>Accessories</option>
+                    <option>Books</option>
+                    <option>Personal</option>
+                    <option>Others</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="itemDescription">Description *</label>
+            <textarea id="itemDescription" rows="4"
+                placeholder="Describe the item and identifying features..."
+                required></textarea>
+        </div>
+
+        <!-- PHOTO UPLOAD -->
+        <div class="form-group">
+            <label for="itemImage">Upload Item Photo</label>
+            <input id="itemImage" type="file"
+                   accept="image/png, image/jpeg, image/webp">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="itemLocation">Campus Location *</label>
+                <input id="itemLocation" type="text"
+                    placeholder="e.g. Library, Block A" required>
+            </div>
+            <div class="form-group">
+                <label for="itemDate">Date *</label>
+                <input id="itemDate" type="date" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="reporterName">Your Name *</label>
+            <input id="reporterName" type="text"
+                placeholder="Enter your name" required>
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Submit Report →
+        </button>
+    </form>
+</section>
+
+        <!-- POSSIBLE MATCHES -->
+        <section class="page" id="matches">
+            <div class="page-heading">
+                <h1>Possible Matches</h1>
+                <p>Items that may match your lost or found report.</p>
+            </div>
+            <div id="matchesContainer" class="items-grid"></div>
+        </section>
+
+        <!-- MY ACTIVITY -->
+        <section class="page" id="activity">
+            <div class="page-heading">
+                <h1>My Activity</h1>
+                <p>Keep track of your reports and recovery progress.</p>
+            </div>
+            <div id="activityContainer" class="activity-list"></div>
+        </section>
+
+        <!-- NOTIFICATION PANEL -->
+        <section class="page" id="notifications">
+            <div class="page-heading">
+                <h1>Notifications</h1>
+                <p>Updates about your reports and possible matches.</p>
+            </div>
+            <div id="notificationList" class="activity-list"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

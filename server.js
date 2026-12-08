@@ -1,15 +1,17 @@
-
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const path = require("path");
+
 require("dotenv").config();
 
 const app = express();
 
 app.use(cors());
 app.use(express.json({ limit: "2mb" }));
+app.use(express.static(path.join(__dirname, "public")));
 
 // DATABASE CONNECTION
 mongoose.connect(process.env.MONGO_URI)
@@ -50,11 +52,14 @@ const userSchema = new mongoose.Schema({
 
 const User = mongoose.model("User", userSchema);
 
-// TEST ROUTE
+// SERVE FINDNEAR WEBSITE
 app.get("/", (req, res) => {
-    res.send("FindNear Backend is Running!");
+    res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
+app.get("/index.html", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "index.html"));
+});
 // REGISTER USER
 app.post("/api/register", async (req, res) => {
     try {

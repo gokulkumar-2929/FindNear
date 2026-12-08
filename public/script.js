@@ -2,7 +2,7 @@
 // FINDNEAR - FRONTEND JAVASCRIPT
 
 const $ = id => document.getElementById(id);
-const API = "http://localhost:5000/api";
+const API = "/api";
 
 let token = localStorage.getItem("findnearToken");
 let currentUser = JSON.parse(localStorage.getItem("findnearUser") || "null");

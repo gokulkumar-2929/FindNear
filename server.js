@@ -13,10 +13,55 @@ app.use(cors());
 app.use(express.json({ limit: "2mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
-// DATABASE CONNECTION
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log("MongoDB Connected"))
-    .catch(err => console.log("DB Error:", err));
+// ENSURE DATABASE CONNECTION BEFORE API REQUESTS
+app.use("/api", async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (err) {
+        console.error("DB Error:", err.message);
+        res.status(503).json({
+            message: "Database temporarily unavailable"
+        });
+    }
+});
+
+
+
+// DATABASE CONNECTION WITH REUSE
+let cached = global.mongooseCache;
+
+if (!cached) {
+    cached = global.mongooseCache = {
+        conn: null,
+        promise: null
+    };
+}
+
+async function connectDB() {
+    if (mongoose.connection.readyState === 1) {
+        return mongoose.connection;
+    }
+
+    if (!cached.promise) {
+        cached.promise = mongoose.connect(process.env.MONGO_URI, {
+            serverSelectionTimeoutMS: 10000,
+            connectTimeoutMS: 10000
+        })
+        .then(() => {
+            console.log("MongoDB Connected");
+            return mongoose.connection;
+        })
+        .catch(err => {
+            cached.promise = null;
+            throw err;
+        });
+    }
+
+    cached.conn = await cached.promise;
+    return cached.conn;
+}
+
 
 // ITEM SCHEMA
 const itemSchema = new mongoose.Schema({
